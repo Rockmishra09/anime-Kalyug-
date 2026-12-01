@@ -4,4 +4,3 @@ pytgcalls
 yt-dlp
 motor
 python-dotenv
-tgcrypto

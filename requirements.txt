@@ -1,6 +1,7 @@
 aiogram
 pyrogram<2.0.0
-pytgcalls
+pytgcrypto~=1.2.12
+py-tgcalls~=2.2.11
 yt-dlp
 motor
 python-dotenv

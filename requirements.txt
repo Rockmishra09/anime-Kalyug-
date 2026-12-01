@@ -1,5 +1,5 @@
 aiogram
-pyrogram
+pyrogram<2.0.0
 pytgcalls
 yt-dlp
 motor

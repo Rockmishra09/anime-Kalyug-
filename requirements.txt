@@ -1,0 +1,7 @@
+aiogram
+pyrogram
+py-tgcalls
+yt-dlp
+motor
+python-dotenv
+tgcrypto

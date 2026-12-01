@@ -1,6 +1,6 @@
 aiogram
-pyrogram1.4.0
-pytgcalls3.0.0.dev22
+pyrogram==1.4.0
+pytgcalls==3.0.0.dev22
 yt-dlp
 motor
 python-dotenv

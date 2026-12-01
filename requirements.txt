@@ -5,4 +5,3 @@ yt-dlp
 motor
 python-dotenv
 tgcrypto
-main.py

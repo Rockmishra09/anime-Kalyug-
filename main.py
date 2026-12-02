@@ -1,6 +1,14 @@
 import os
 import asyncio
 from datetime import timedelta
+from aiohttp import web
+
+# Pyrogram इम्पोर्ट करने से पहले इवेंट लूप सेट करना ज़रूरी है
+try:
+    asyncio.get_event_loop()
+except RuntimeError:
+    asyncio.set_event_loop(asyncio.new_event_loop())
+
 from pyrogram import Client, filters
 from pyrogram.types import (
     Message,
@@ -280,8 +288,6 @@ async def play_cmd(client: Client, message: Message):
         )
 
 
-# ... (बाकी स्किप, पॉज और अन्य फंक्शन आपके पुराने कोड जैसे ही रहेंगे)
-
 @bot.on_message(filters.command("skip") & filters.group)
 async def skip_cmd(client: Client, message: Message):
     if not await is_admin(message.chat.id, message.from_user.id):
@@ -373,7 +379,21 @@ async def on_stream_end_handler(client: PyTgCalls, update):
     await play_next(update.chat_id)
 
 
+async def web_server():
+    async def handle(request):
+        return web.Response(text="Anime Kalyug Music Bot is running!")
+
+    app = web.Application()
+    app.router.add_get("/", handle)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    port = int(os.environ.get("PORT", 8080))
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
+
+
 async def main():
+    await web_server()
     await bot.start()
     await assistant.start()
     await call_py.start()
@@ -382,4 +402,6 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    loop = asyncio.get_event_loop()
+    loop.run_until_complete(main())
+            
